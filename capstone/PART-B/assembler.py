@@ -130,3 +130,14 @@ def first_pass(instructions):
 
     for instruction, line_number in instructions:
 
+        if instruction.startswith("(") and instruction.endswith(")"):
+
+            label = instruction[1:-1]
+
+            if not re.fullmatch(r"[A-Za-z_.$:][A-Za-z0-9_.$:]*", label):
+                raise ValueError(
+                    f"Invalid label at line {line_number}"
+                )
+
+            if label in SYMBOLS or label in labels:
+                raise ValueError(
