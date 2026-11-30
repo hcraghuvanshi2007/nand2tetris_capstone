@@ -229,3 +229,14 @@ def second_pass(instructions):
                     comp, jump = instruction.split(";")
                     if not jump:
                         raise ValueError("Invalid jump: empty jump after ';'")
+
+                else:
+
+                    comp = instruction
+
+                if not comp:
+                    raise ValueError("Missing computation")
+
+                # Normalize destination order
+                if len(set(dest)) != len(dest) or any(
+                    c not in "ADM" for c in dest
