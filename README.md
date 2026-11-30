@@ -1,10 +1,27 @@
-# Nand2Tetris Capstone — GitHub-ready folder
+# Nand2Tetris Capstone — K.R. Mangalam University
 
-This bundle contains a `capstone/` directory that can be copied into the root of your existing Nand2Tetris lab repository.
+**Roll Number:** 2501420001 | **K = 01** | **Course:** ETCCNT301 (Nand to Tetris – I)
 
-1. Extract this bundle.
-2. Copy the `capstone` folder into your existing Git repository.
-3. Open `capstone/config.py` and set `K` to the last two digits of your roll number.
-4. Follow `capstone/README.md` to generate the personalized `Box.asm` and `Box.hack` files and run the official tests.
+This repository contains the `capstone/` directory for the Hack computer HDL, two-pass Python assembler, and personalized box-drawing program.
 
-**Do not submit the sample K=00 `Box.asm`/`Box.hack` unchanged.** They are included to show the expected format and must be regenerated using your actual K.
+![alt text](<WhatsApp Image 2026-11-29 at 6.31.05 PM.jpeg>)
+
+
+![alt text](<WhatsApp Image 2026-11-29 at 6.30.28 PM.jpeg>)
+
+## Configuration (K = 1)
+
+`config.py` is set to the actual roll number:
+
+```python
+ROLL_NUMBER = "2501420001"
+K = 1   # last two digits of 2501420001
+```
+
+Box parameters derived from K = 1:
+
+| Property | Value |
+|---|---|
+| K mod 3 | 1 → line-numbered error diagnostics (assembler feature) |
+| Starting row | 1 |
+| Height | 20 rows |
