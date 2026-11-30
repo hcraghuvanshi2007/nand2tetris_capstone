@@ -251,3 +251,14 @@ def second_pass(instructions):
                 if dest not in DEST:
                     raise ValueError("Invalid destination")
 
+                if jump not in JUMP:
+                    raise ValueError("Invalid jump: " + jump)
+
+                binary = (
+                    "111"
+                    + COMP[comp]
+                    + DEST[dest]
+                    + JUMP[jump]
+                )
+
+                machine_code.append(binary)
