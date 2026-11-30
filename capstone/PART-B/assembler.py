@@ -108,3 +108,14 @@ def clean_lines(filename):
         for line_number, line in enumerate(file, 1):
 
             # Remove comments
+            line = line.split("//")[0]
+
+            # Remove whitespace
+            line = re.sub(r"\s+", "", line)
+
+            if line:
+                instructions.append((line, line_number))
+
+    return instructions
+
+
