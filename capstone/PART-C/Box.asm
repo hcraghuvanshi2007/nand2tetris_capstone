@@ -34,3 +34,12 @@ M=0
 M=M+1
 A=M
 M=0
+
+// Move to next row
+@R13
+D=M
+@31
+D=D+A
+@R13
+M=D
+
