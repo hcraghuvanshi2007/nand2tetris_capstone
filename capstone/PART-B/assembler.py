@@ -295,3 +295,14 @@ def assemble(input_file, output_file):
         SYMBOLS["R" + str(i)] = i
 
     instructions = clean_lines(input_file)
+
+    # First pass
+    first_pass(instructions)
+
+    # Second pass
+    machine_code = second_pass(instructions)
+
+    # Write output file
+    with open(output_file, "w") as file:
+
+        file.write("\n".join(machine_code))
