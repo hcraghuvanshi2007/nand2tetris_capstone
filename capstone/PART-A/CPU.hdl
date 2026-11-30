@@ -34,3 +34,9 @@ CHIP CPU {
    
 
     PARTS:
+    // Decode instruction type
+    // instruction[15]=0 → A instruction
+    // instruction[15]=1 → C instruction
+    Not(in=instruction[15], out=aInstruction);
+    
+    // A Register
