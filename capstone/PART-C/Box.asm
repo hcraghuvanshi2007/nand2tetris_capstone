@@ -61,3 +61,12 @@ D=A
 M=D
 
 @20
+D=A
+@R14
+M=D
+
+(DRAWLOOP)
+@R13
+A=M
+M=-1
+
