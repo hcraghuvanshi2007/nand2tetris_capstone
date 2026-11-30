@@ -43,3 +43,12 @@ D=D+A
 @R13
 M=D
 
+// Decrease row counter
+@R14
+M=M-1
+D=M
+@CLEAR
+D;JGT
+
+@LOOP
+0;JMP
