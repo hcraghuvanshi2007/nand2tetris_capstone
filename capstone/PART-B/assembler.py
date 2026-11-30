@@ -152,3 +152,14 @@ def first_pass(instructions):
     SYMBOLS.update(labels)
 
 
+# ==========================================
+# 7. SECOND PASS - TRANSLATE INSTRUCTIONS
+# ==========================================
+
+def second_pass(instructions):
+
+    machine_code = []
+    next_variable = 16
+
+    for instruction, line_number in instructions:
+
