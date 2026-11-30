@@ -273,3 +273,14 @@ def second_pass(instructions):
 
 
 # ==========================================
+# 8. ASSEMBLER FUNCTION
+# ==========================================
+
+def assemble(input_file, output_file):
+
+    global SYMBOLS
+
+    # Reset symbols for each assembly run
+    SYMBOLS = {
+        "SP": 0,
+        "LCL": 1,
