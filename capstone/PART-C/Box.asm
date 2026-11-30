@@ -7,3 +7,12 @@
 // Width = 32 pixels (2 words)
 
 // Check keyboard
+(LOOP)
+@KBD
+D=M
+@DRAW
+D;JGT
+
+// Clear box
+@16416
+D=A
