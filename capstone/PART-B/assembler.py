@@ -207,3 +207,14 @@ def second_pass(instructions):
                 machine_code.append(binary)
 
             # C-INSTRUCTION
+            else:
+
+                dest = ""
+                jump = ""
+
+                if instruction.count("=") > 1:
+                    raise ValueError("Invalid destination")
+
+                if instruction.count(";") > 1:
+                    raise ValueError("Invalid jump")
+
