@@ -16,3 +16,12 @@ D;JGT
 // Clear box
 @16416
 D=A
+@R13
+M=D
+
+@20
+D=A
+@R14
+M=D
+
+(CLEAR)
