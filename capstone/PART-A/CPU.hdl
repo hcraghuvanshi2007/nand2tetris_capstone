@@ -64,3 +64,20 @@ CHIP CPU {
     // Write to Memory if: C-instruction AND dest M (instruction[3])
     And(a=instruction[15], b=instruction[3], out=writeM);
     
+    // Jump logic
+    // instruction[2]=j1 (out<0)
+    // instruction[1]=j2 (out=0)
+    // instruction[0]=j3 (out>0)
+    And(a=ngOut, b=instruction[2], out=jlt);
+    And(a=zrOut, b=instruction[1], out=jeq);
+    Or(a=ngOut, b=zrOut, out=notPos);
+    Not(in=notPos, out=pos);
+    And(a=pos, b=instruction[0], out=jgt);
+    Or(a=jlt, b=jeq, out=j1);
+    Or(a=j1, b=jgt, out=jump);
+    And(a=instruction[15], b=jump, out=doJump);
+    
+    // PC
+    Not(in=doJump, out=noJump);
+    PC(in=aOut, load=doJump, inc=noJump, reset=reset, out[0..14]=pc);
+}
