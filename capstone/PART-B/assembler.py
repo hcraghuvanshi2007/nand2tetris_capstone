@@ -196,3 +196,14 @@ def second_pass(instructions):
 
                         SYMBOLS[symbol] = next_variable
                         next_variable += 1
+
+                    address = SYMBOLS[symbol]
+
+                if not 0 <= address <= 32767:
+                    raise ValueError("Address out of range")
+
+                binary = format(address, "016b")
+
+                machine_code.append(binary)
+
+            # C-INSTRUCTION
