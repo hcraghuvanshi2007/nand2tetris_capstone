@@ -240,3 +240,14 @@ def second_pass(instructions):
                 # Normalize destination order
                 if len(set(dest)) != len(dest) or any(
                     c not in "ADM" for c in dest
+                ):
+                    raise ValueError("Invalid destination")
+
+                dest = "".join(c for c in "ADM" if c in dest)
+
+                if comp not in COMP:
+                    raise ValueError("Invalid computation: " + comp)
+
+                if dest not in DEST:
+                    raise ValueError("Invalid destination")
+
