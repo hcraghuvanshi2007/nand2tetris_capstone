@@ -52,3 +52,9 @@ CHIP CPU {
     DRegister(in=aluOut, load=loadD, out=dOut);
     
     // ALU input: A or M based on instruction[12]
+    Mux16(a=aOut, b=inM, sel=instruction[12], out=aluY);
+    
+    // ALU
+    ALU(x=dOut, y=aluY,
+        zx=instruction[11], nx=instruction[10],
+        zy=instruction[9],  ny=instruction[8],
