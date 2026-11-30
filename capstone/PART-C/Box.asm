@@ -79,3 +79,17 @@ M=-1
 // Move to next row
 @R13
 D=M
+@31
+D=D+A
+@R13
+M=D
+
+// Decrease row counter
+@R14
+M=M-1
+D=M
+@DRAWLOOP
+D;JGT
+
+@LOOP
+0;JMP
