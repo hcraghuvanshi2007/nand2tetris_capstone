@@ -70,3 +70,12 @@ M=D
 A=M
 M=-1
 
+// Draw second word
+@R13
+M=M+1
+A=M
+M=-1
+
+// Move to next row
+@R13
+D=M
