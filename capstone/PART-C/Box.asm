@@ -52,3 +52,12 @@ D;JGT
 
 @LOOP
 0;JMP
+
+// Draw black box
+(DRAW)
+@16416
+D=A
+@R13
+M=D
+
+@20
