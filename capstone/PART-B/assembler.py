@@ -97,3 +97,14 @@ JUMP = {
 
 # ==========================================
 # 5. READ AND CLEAN ASM FILE
+# ==========================================
+
+def clean_lines(filename):
+
+    instructions = []
+
+    with open(filename, "r") as file:
+
+        for line_number, line in enumerate(file, 1):
+
+            # Remove comments
