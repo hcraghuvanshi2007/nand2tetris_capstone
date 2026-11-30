@@ -163,3 +163,14 @@ def second_pass(instructions):
 
     for instruction, line_number in instructions:
 
+        # Skip labels
+        if instruction.startswith("(") and instruction.endswith(")"):
+            continue
+
+        try:
+
+            # A-INSTRUCTION
+            if instruction.startswith("@"):
+
+                symbol = instruction[1:]
+
