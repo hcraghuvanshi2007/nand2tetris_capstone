@@ -58,3 +58,9 @@ CHIP CPU {
     ALU(x=dOut, y=aluY,
         zx=instruction[11], nx=instruction[10],
         zy=instruction[9],  ny=instruction[8],
+        f=instruction[7],   no=instruction[6],
+        out=aluOut, out=outM, zr=zrOut, ng=ngOut);
+    
+    // Write to Memory if: C-instruction AND dest M (instruction[3])
+    And(a=instruction[15], b=instruction[3], out=writeM);
+    
