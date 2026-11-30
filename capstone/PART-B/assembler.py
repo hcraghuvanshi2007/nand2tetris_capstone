@@ -218,3 +218,14 @@ def second_pass(instructions):
                 if instruction.count(";") > 1:
                     raise ValueError("Invalid jump")
 
+                if "=" in instruction:
+
+                    dest, instruction = instruction.split("=")
+                    if not dest:
+                        raise ValueError("Invalid destination: empty destination before '='")
+
+                if ";" in instruction:
+
+                    comp, jump = instruction.split(";")
+                    if not jump:
+                        raise ValueError("Invalid jump: empty jump after ';'")
