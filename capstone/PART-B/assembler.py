@@ -174,3 +174,14 @@ def second_pass(instructions):
 
                 symbol = instruction[1:]
 
+                if not symbol:
+                    raise ValueError("Empty A-instruction")
+
+                if symbol.isdigit():
+
+                    address = int(symbol)
+
+                else:
+
+                    if not re.fullmatch(
+                        r"[A-Za-z_.$:][A-Za-z0-9_.$:]*",
