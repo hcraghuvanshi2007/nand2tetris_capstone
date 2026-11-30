@@ -141,3 +141,14 @@ def first_pass(instructions):
 
             if label in SYMBOLS or label in labels:
                 raise ValueError(
+                    f"Duplicate or reserved label: {label}"
+                )
+
+            labels[label] = rom_address
+
+        else:
+            rom_address += 1
+
+    SYMBOLS.update(labels)
+
+
