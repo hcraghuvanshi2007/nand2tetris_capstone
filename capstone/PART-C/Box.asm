@@ -1,0 +1,9 @@
+
+// Nand2Tetris Capstone
+// Personal Number K = 1
+// Starting Row = 1
+// Starting Column = 0
+// Height = 20 rows
+// Width = 32 pixels (2 words)
+
+// Check keyboard
