@@ -185,3 +185,14 @@ def second_pass(instructions):
 
                     if not re.fullmatch(
                         r"[A-Za-z_.$:][A-Za-z0-9_.$:]*",
+                        symbol
+                    ):
+                        raise ValueError("Invalid symbol")
+
+                    if symbol not in SYMBOLS:
+
+                        if next_variable > 16383:
+                            raise ValueError("RAM variable space exhausted")
+
+                        SYMBOLS[symbol] = next_variable
+                        next_variable += 1
