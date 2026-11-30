@@ -306,3 +306,14 @@ def assemble(input_file, output_file):
     with open(output_file, "w") as file:
 
         file.write("\n".join(machine_code))
+
+        if machine_code:
+            file.write("\n")
+
+    print("\nAssembly Successful!")
+    print("Input file:", input_file)
+    print("Output file:", output_file)
+    print("Total instructions:", len(machine_code))
+
+
+# ==========================================
