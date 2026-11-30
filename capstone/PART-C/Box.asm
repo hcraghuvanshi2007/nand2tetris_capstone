@@ -25,3 +25,12 @@ D=A
 M=D
 
 (CLEAR)
+@R13
+A=M
+M=0
+
+// Move to second word
+@R13
+M=M+1
+A=M
+M=0
