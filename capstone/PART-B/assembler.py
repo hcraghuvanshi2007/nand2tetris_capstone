@@ -119,3 +119,14 @@ def clean_lines(filename):
     return instructions
 
 
+# ==========================================
+# 6. FIRST PASS - HANDLE LABELS
+# ==========================================
+
+def first_pass(instructions):
+
+    rom_address = 0
+    labels = {}
+
+    for instruction, line_number in instructions:
+
