@@ -40,3 +40,9 @@ CHIP CPU {
     Not(in=instruction[15], out=aInstruction);
     
     // A Register
+    // Load A if: A-instruction OR C-instruction with dest A (instruction[5])
+    And(a=instruction[15], b=instruction[5], out=cToA);
+    Or(a=aInstruction, b=cToA, out=loadA);
+    Mux16(a=instruction, b=aluOut, sel=instruction[15], out=aIn);
+    ARegister(in=aIn, load=loadA, out=aOut, out[0..14]=addressM);
+    
