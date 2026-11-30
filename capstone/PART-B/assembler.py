@@ -317,3 +317,19 @@ def assemble(input_file, output_file):
 
 
 # ==========================================
+# 9. MAIN PROGRAM
+# ==========================================
+
+if __name__ == "__main__":
+
+    if len(sys.argv) != 3:
+
+        print("Usage: python assembler.py input.asm output.hack")
+
+    else:
+
+        try:
+            assemble(sys.argv[1], sys.argv[2])
+
+        except (ValueError, OSError) as error:
+            print("Assembly Error:", error)
