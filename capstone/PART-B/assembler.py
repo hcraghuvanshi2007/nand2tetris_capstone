@@ -262,3 +262,14 @@ def second_pass(instructions):
                 )
 
                 machine_code.append(binary)
+
+        except ValueError as error:
+
+            raise ValueError(
+                f"Line {line_number}: {error}"
+            )
+
+    return machine_code
+
+
+# ==========================================
